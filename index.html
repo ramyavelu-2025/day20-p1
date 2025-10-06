@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Job Application Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    width: 450px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  h2 {
+    text-align: center;
+    color: #333;
+  }
+  .step {
+    display: none;
+  }
+  .step.active {
+    display: block;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+  }
+  input:focus {
+    border-color: #4CAF50;
+    background-color: #f9fff9;
+    outline: none;
+  }
+  .error {
+    color: red;
+    font-size: 14px;
+  }
+  .btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 10px 5px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  .btn:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+  }
+  .progress {
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+  .file-preview {
+    font-size: 14px;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Online Job Application</h2>
+  <div class="progress" id="progressText">Step 1 of 3</div>
+
+  <!-- Step 1: Personal Info -->
+  <form id="jobForm">
+    <div class="step active" id="step1">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+      <label>Email:</label>
+      <input type="email" id="email" required>
+      <div class="error" id="emailError"></div>
+      <label>Phone:</label>
+      <input type="text" id="phone" maxlength="10" required>
+      <div class="error" id="phoneError"></div>
+      <button type="button" class="btn" id="next1">Next</button>
+    </div>
+
+    <!-- Step 2: Job Details -->
+    <div class="step" id="step2">
+      <label>Position Applied For:</label>
+      <select id="position" required>
+        <option value="">Select Position</option>
+        <option>Frontend Developer</option>
+        <option>Backend Developer</option>
+        <option>UI/UX Designer</option>
+      </select>
+      <label>Expected Salary:</label>
+      <input type="number" id="salary" required>
+      <label>Upload Resume (PDF only):</label>
+      <input type="file" id="resume" accept=".pdf">
+      <div class="error" id="resumeError"></div>
+      <p class="file-preview" id="filePreview"></p>
+      <button type="button" class="btn" id="back1">Back</button>
+      <button type="button" class="btn" id="next2">Next</button>
+    </div>
+
+    <!-- Step 3: Preferences -->
+    <div class="step" id="step3">
+      <label>Preferred Work Mode:</label><br>
+      <input type="radio" name="workMode" value="Remote"> Remote
+      <input type="radio" name="workMode" value="Office"> Office <br><br>
+
+      <input type="checkbox" id="agreement">
+      <label for="agreement">I agree to the Terms & Conditions</label>
+      <div class="error" id="checkError"></div>
+      <button type="button" class="btn" id="back2">Back</button>
+      <button type="submit" class="btn">Submit</button>
+    </div>
+  </form>
+</div>
+
+<script src="./p1.js"></script>
+</body>
+</html>
